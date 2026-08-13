@@ -88,12 +88,18 @@ for (const [tag, src] of [...html.matchAll(scriptRe)]) {
 }
 
 // --- final guarantee --------------------------------------------------------
+// Anything the browser would have to fetch. <a href> is deliberately absent:
+// links to the outside world are the point of the sources section, they just
+// must not be needed to render the page.
+const RESOURCE_TAGS = 'img|script|iframe|video|audio|source|embed|object|link|track|input';
 const leaks = [
+  [new RegExp(`<(?:${RESOURCE_TAGS})\\b[^>]*\\b(?:src|href|data|poster)=["']https?:`, 'i'), 'external resource URL'],
+  [new RegExp(`<(?:${RESOURCE_TAGS})\\b[^>]*\\b(?:src|href|data|poster)=["']//`, 'i'), 'protocol-relative resource URL'],
+  [new RegExp(`<(?:${RESOURCE_TAGS})\\b[^>]*\\b(?:src|href|data|poster)=["']/(?!/)`, 'i'), 'root-relative resource URL'],
   [/<link\b[^>]*\bhref=/i, '<link href=...>'],
   [/<script\b[^>]*\bsrc=/i, '<script src=...>'],
   [/@import\s+(?:url\()?["']/i, 'CSS @import'],
-  [/url\(\s*["']?\/_astro\//i, 'url(/_astro/...) reference'],
-  [/\bsrc=["']\/(?!\/)/i, 'root-relative src='],
+  [/url\(\s*["']?(?:https?:)?\/\//i, 'url() pointing outside the document'],
 ];
 for (const [pattern, what] of leaks) {
   if (pattern.test(html)) fail(`output still references an external resource: ${what}`);
