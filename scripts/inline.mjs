@@ -16,9 +16,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SRC = path.join(DIST, 'index.html');
 
-// The deliverable, at the path readers and links already expect. The
-// pre-migration version of this file is frozen at legacy/thailand-guide.html
-// and is what scripts/text-diff.mjs compares against.
+// The deliverable, at the path readers and links already expect. It is built,
+// not edited — see CLAUDE.md.
 const OUT = path.join(ROOT, 'thailand-guide.html');
 
 function fail(message) {

@@ -8,9 +8,7 @@
     "build": "astro build && node scripts/component-gate.mjs && node scripts/inline.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "gate": "node scripts/component-gate.mjs",
-    "diff": "node scripts/text-diff.mjs",
-    "verify": "npm run build && npm run diff"
+    "gate": "node scripts/component-gate.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

@@ -4,8 +4,8 @@
  * back together.
  *
  * Deliberately dumb — it moves markup, it does not rewrite it. Componentising
- * happens afterwards, section by section, with scripts/text-diff.mjs proving
- * nothing was lost at each step.
+ * happened afterwards, in scripts/componentise.mjs, with a content diff
+ * proving nothing was lost at each step.
  *
  * Kept in the repo rather than run and deleted: the content pipeline in
  * PROMPT.md may still add sections, and re-running beats hand-porting.

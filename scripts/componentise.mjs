@@ -3,8 +3,10 @@
  *
  * Deliberately conservative: every transform matches an exact shape, and
  * anything that does not match is left untouched and reported. The codemod
- * never guesses — scripts/text-diff.mjs is the proof that it changed form and
- * not content, and it can only prove that if the tool refuses to improvise.
+ * never guessed — the content diff that ran alongside the migration was the
+ * proof that it changed form and not content, and it could only prove that
+ * because the tool refused to improvise. That gate has since been retired;
+ * see docs/MIGRATION-PLAN.md.
  *
  * Usage: node scripts/componentise.mjs [--dry]
  */
