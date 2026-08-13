@@ -16,10 +16,10 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SRC = path.join(DIST, 'index.html');
 
-// NOT ./thailand-guide.html — the content pipeline described in PROMPT.md still
-// owns that path and was observed writing to it mid-session. The build stays out
-// of its way until stage 6 does the deliberate swap.
-const OUT = path.join(ROOT, 'out', 'thailand-guide.html');
+// The deliverable, at the path readers and links already expect. The
+// pre-migration version of this file is frozen at legacy/thailand-guide.html
+// and is what scripts/text-diff.mjs compares against.
+const OUT = path.join(ROOT, 'thailand-guide.html');
 
 function fail(message) {
   console.error(`\n[inline] BUILD FAILED: ${message}\n`);

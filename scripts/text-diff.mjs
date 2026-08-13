@@ -14,8 +14,19 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const ORIGINAL = path.join(ROOT, 'thailand-guide.html');
-const BUILT = path.join(ROOT, 'out', 'thailand-guide.html');
+
+/**
+ * The pre-migration monolith, frozen. It cannot be the built file's own path:
+ * the build now writes thailand-guide.html, and comparing that against itself
+ * would pass unconditionally.
+ *
+ * This gate has a defined lifetime. It proves the migration changed form and
+ * not content. The first deliberate edit to a section will make it fail, and at
+ * that point it has done its job — refresh the baseline or retire the gate,
+ * but do not weaken it to keep it green.
+ */
+const ORIGINAL = path.join(ROOT, 'legacy', 'thailand-guide.html');
+const BUILT = path.join(ROOT, 'thailand-guide.html');
 
 for (const file of [ORIGINAL, BUILT]) {
   if (!existsSync(file)) {
