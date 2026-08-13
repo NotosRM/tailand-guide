@@ -1,0 +1,21 @@
+---
+/**
+ * One numbered chapter of the guide.
+ *
+ * `tags` becomes data-t, which the search script matches against on top of the
+ * visible text. That is how a query like "вейп" finds the laws section even
+ * though the word barely appears in it — keep the synonyms generous.
+ */
+interface Props {
+  id: string;
+  n: string;
+  label: string;
+  tail: string;
+  tags: string;
+}
+
+const { id, n, label, tail, tags } = Astro.props;
+---
+
+{/* One line — see Card.astro. The spaces inside .eyebrow are significant. */}
+<section id={id} data-t={tags}><div class="eyebrow"><span class="n">{n}</span> {label} <span class="rule"></span> {tail}</div><slot /></section>

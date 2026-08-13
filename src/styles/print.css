@@ -1,0 +1,43 @@
+/*
+ * Print / PDF. Deliberately unlayered so it outranks both the component layer
+ * and any Tailwind utility on paper. Ported verbatim — the guide gets printed
+ * before the trip and any drift here is only discovered too late.
+ */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .bar,
+  .calc .row input,
+  .hero .chips {
+    display: revert;
+  }
+
+  .bar {
+    position: static;
+    box-shadow: none;
+  }
+
+  a {
+    color: #111;
+    text-decoration: none;
+  }
+
+  section {
+    page-break-inside: avoid;
+    border-top: 1px solid #ccc;
+  }
+
+  .card,
+  .calc,
+  details {
+    border: 1px solid #ccc;
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

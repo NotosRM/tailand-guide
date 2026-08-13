@@ -1,0 +1,184 @@
+/*
+ * Design tokens and element-level base styles.
+ *
+ * Colours and fonts live in @theme so Tailwind utilities (text-mango, bg-ink,
+ * font-mono, ...) resolve to the same values the hand-written component styles
+ * use. Everything else stays a plain custom property — gradients and lengths
+ * do not map onto a Tailwind namespace cleanly.
+ */
+@theme {
+  --color-ink: #07272b;
+  --color-ink-2: #0a343a;
+  --color-ink-3: #0e4249;
+  --color-paper: #f4ecdb;
+  --color-paper-dim: #b9cbc6;
+  --color-mango: #ffb43a;
+  --color-mango-2: #f39320;
+  --color-coral: #ff6f61;
+  --color-aqua: #4fd3c4;
+
+  /* "Bricolage Grotesque" is not loaded anywhere and never was — the document
+     has always rendered headings in the Segoe UI fallback. Kept verbatim so
+     the migrated build looks identical. Adding the web font would change the
+     design AND break the offline guarantee. */
+  --font-disp: 'Bricolage Grotesque', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+:root {
+  --line: rgba(244, 236, 219, 0.14);
+  --card: linear-gradient(180deg, rgba(244, 236, 219, 0.06), rgba(244, 236, 219, 0.022));
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --maxw: 1080px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-ink: #fbf7ef;
+    --color-ink-2: #fff;
+    --color-ink-3: #f1e9d9;
+    --color-paper: #12312f;
+    --color-paper-dim: #5c716f;
+    --color-mango: #c97a06;
+    --color-mango-2: #a86200;
+    --color-coral: #c9402f;
+    --color-aqua: #0f7f74;
+    --line: rgba(18, 49, 47, 0.14);
+    --card: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+    --shadow: 0 14px 34px rgba(18, 49, 47, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    background:
+      radial-gradient(120% 70% at 88% -8%, rgba(255, 180, 58, 0.16), transparent 55%),
+      radial-gradient(90% 60% at -5% 108%, rgba(79, 211, 196, 0.14), transparent 55%),
+      var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section {
+    padding: 44px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  section:first-of-type {
+    border-top: none;
+  }
+
+  h1 {
+    font-family: var(--font-disp);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    font-size: clamp(40px, 8.4vw, 84px);
+  }
+
+  h2 {
+    font-family: var(--font-disp);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    font-size: clamp(25px, 4.1vw, 40px);
+    margin-bottom: 8px;
+  }
+
+  h2 .em {
+    color: var(--color-mango);
+  }
+
+  h3 {
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: 19px;
+    margin: 22px 0 10px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-bottom: 12px;
+    max-width: 74ch;
+  }
+
+  a {
+    color: var(--color-aqua);
+  }
+
+  b,
+  strong {
+    color: var(--color-paper);
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.4px;
+    min-width: 520px;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-aqua);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  td b {
+    color: var(--color-paper);
+  }
+
+  tr.total td {
+    border-top: 2px solid var(--color-mango);
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--color-paper);
+  }
+
+  details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-top: 12px;
+    background: var(--card);
+  }
+
+  summary {
+    cursor: pointer;
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  details[open] summary {
+    margin-bottom: 10px;
+  }
+}

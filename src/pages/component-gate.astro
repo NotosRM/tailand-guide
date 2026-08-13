@@ -1,0 +1,57 @@
+---
+/**
+ * Stage 3 gate page. Renders every component with sentinel content so
+ * scripts/component-gate.mjs can compare the emitted markup against the shapes
+ * lifted from the original guide. Not part of the guide; the build ignores it.
+ */
+import Call from '../components/Call.astro';
+import Card from '../components/Card.astro';
+import CheckItem from '../components/CheckItem.astro';
+import Checklist from '../components/Checklist.astro';
+import DataTable from '../components/DataTable.astro';
+import Day from '../components/Day.astro';
+import Foldable from '../components/Foldable.astro';
+import Grid from '../components/Grid.astro';
+import Price from '../components/Price.astro';
+import Section from '../components/Section.astro';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head><meta charset="utf-8" /><title>component gate</title></head>
+  <body>
+    <div id="price-single"><Price b="12000" /></div>
+    <div id="price-range"><Price b="1600-2600" /></div>
+
+    <div id="card-plain"><Card>X</Card></div>
+    <div id="card-go"><Card variant="go"><Fragment slot="title">T <span class="ok">V</span></Fragment>X</Card></div>
+    <div id="card-warn"><Card variant="warn"><Fragment slot="title">T</Fragment>X</Card></div>
+
+    <div id="call-plain"><Call>X</Call></div>
+    <div id="call-risk"><Call variant="risk">📅 <b>B</b> X</Call></div>
+    <div id="call-tip"><Call variant="tip">X</Call></div>
+
+    <div id="fold-faq">
+      <Foldable faq><Fragment slot="summary">S</Fragment><p>X</p></Foldable>
+    </div>
+    <div id="fold-plain"><Foldable><Fragment slot="summary">S</Fragment>X</Foldable></div>
+    <div id="fold-open"><Foldable open><Fragment slot="summary">S</Fragment>X</Foldable></div>
+
+    <div id="table"><DataTable><tr><td>X</td></tr></DataTable></div>
+    <div id="grid2"><Grid cols={2}>X</Grid></div>
+    <div id="grid4"><Grid cols={4}>X</Grid></div>
+
+    <div id="day"><Day when="8–10 янв"><Fragment slot="title">T</Fragment><p>X</p></Day></div>
+
+    <div id="checklist">
+      <Checklist group="p1" title="За 4–5 месяцев · сентябрь 2026">
+        <CheckItem>A</CheckItem>
+        <CheckItem crit>B <b>C</b></CheckItem>
+      </Checklist>
+    </div>
+
+    <div id="section">
+      <Section id="budget" n="03" label="Бюджет" tail="честная арифметика" tags="бюджет смета деньги">X</Section>
+    </div>
+  </body>
+</html>

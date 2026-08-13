@@ -1,0 +1,20 @@
+---
+/**
+ * A baht price that the rate script rewrites into "12 000 ฿ ≈ 28 400 ₽".
+ *
+ * 391 of these in the guide — the single biggest reason the source was
+ * unreadable. The element stays empty on purpose: src/scripts/rate.ts fills
+ * both currencies from data-b so changing the exchange rate updates every
+ * figure at once.
+ *
+ * b is a single amount ("12000") or a range ("8000-12000"), matching what the
+ * script splits on.
+ */
+interface Props {
+  b: string | number;
+}
+
+const { b } = Astro.props;
+---
+
+<span class="thb" data-b={String(b)}></span>

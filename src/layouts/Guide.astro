@@ -1,0 +1,45 @@
+---
+/**
+ * Page chrome: the sticky bar, the reading-progress strip, the content column
+ * and the footer. Everything between is a section.
+ *
+ * The ids here are contracts with src/scripts: #q drives search, #expand toggles
+ * every <details>, #prog is the progress strip, #foot-rate mirrors the exchange
+ * rate set in the budget section.
+ */
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Таиланд 2026/27 — гайд для компании из четверых</title>
+  </head>
+  <body>
+    <div class="bar">
+      <div class="bar-in">
+        <span class="logo">TH · 2026/27</span>
+        <input type="search" id="q" placeholder="Поиск по гайду: виза, байк, деньги, Панган…" autocomplete="off">
+        <button id="expand" class="no-print">Всё раскрыть</button>
+        <button onclick="window.print()" class="no-print">PDF</button>
+      </div>
+      <div class="progress" id="prog"></div>
+    </div>
+
+    <div class="wrap">
+      <slot />
+
+      {/* Content, not chrome: the dates change whenever sections are re-verified. */}
+      <div class="foot">
+        Собрано 12.08.2026 · разделы 01–03, 16–18 и 19–21 перепроверены 13.08.2026 · курс 100 ฿ = <span id="foot-rate">236,6</span> ₽ · спорные пункты помечены и вынесены
+        в раздел «Перед вылетом». Цены в батах пересчитываются автоматически при смене курса в разделе «Бюджет».
+      </div>
+    </div>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

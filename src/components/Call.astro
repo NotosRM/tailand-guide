@@ -1,0 +1,13 @@
+---
+/**
+ * Left-bordered callout. "risk" is for anything that costs money or freedom,
+ * "tip" for advice, plain for neutral asides.
+ */
+interface Props {
+  variant?: 'risk' | 'tip';
+}
+
+const { variant } = Astro.props;
+---
+
+<div class:list={['call', variant]}><slot /></div>

@@ -1,0 +1,16 @@
+---
+/**
+ * Bordered block with a dotted heading. The dot takes its colour from the
+ * variant: aqua by default, mango for "go", coral for "warn".
+ */
+interface Props {
+  variant?: 'go' | 'warn';
+}
+
+const { variant } = Astro.props;
+const hasTitle = Astro.slots.has('title');
+---
+
+{/* Written on one line on purpose: a newline here survives as a stray space in
+    the output, and the original markup has none between the heading and body. */}
+<div class:list={['card', variant]}>{hasTitle && <h4><slot name="title" /></h4>}<slot /></div>

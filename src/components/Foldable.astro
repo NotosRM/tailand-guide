@@ -1,0 +1,18 @@
+---
+/**
+ * Collapsible block. 185 of the 192 in the guide are FAQ entries, which get a
+ * tighter box and a lighter summary; the rest are plain disclosures.
+ *
+ * The top bar's "expand all" button drives every <details> on the page, so
+ * nothing here manages open state beyond the initial value.
+ */
+interface Props {
+  faq?: boolean;
+  open?: boolean;
+}
+
+const { faq = false, open = false } = Astro.props;
+---
+
+{/* One line — see Card.astro. */}
+<details class:list={[faq && 'faq']} open={open}><summary><slot name="summary" /></summary><slot /></details>

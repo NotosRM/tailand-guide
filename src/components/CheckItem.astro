@@ -1,0 +1,15 @@
+---
+/**
+ * One checklist line. `crit` marks the items that cost money, a flight or a
+ * border crossing if skipped.
+ *
+ * Position within the parent Checklist is the storage key — see Checklist.astro.
+ */
+interface Props {
+  crit?: boolean;
+}
+
+const { crit = false } = Astro.props;
+---
+
+<label><input type="checkbox"><span class:list={[crit && 'crit']}><slot /></span></label>

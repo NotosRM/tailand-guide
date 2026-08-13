@@ -1,0 +1,17 @@
+/*
+ * Tailwind is imported WITHOUT preflight on purpose.
+ *
+ * The guide ships its own reset (see theme.css) that the whole document was
+ * built against. Preflight would quietly change list markers, <details>,
+ * <summary>, tables and form controls, which is exactly the kind of drift the
+ * Stage 2 visual check is meant to catch. Utilities and theme tokens are all
+ * we want from Tailwind here.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import './theme.css';
+@import './components.css';
+@import './print.css';

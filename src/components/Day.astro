@@ -1,0 +1,14 @@
+---
+/**
+ * One leg of the route: dates on the left, plan on the right. Stacks
+ * vertically under 640px.
+ */
+interface Props {
+  when: string;
+}
+
+const { when } = Astro.props;
+---
+
+<div class="day"><div class="when">{when}</div><div class="what"><h4><slot name="title" /></h4>
+  <slot /></div></div>

@@ -1,0 +1,19 @@
+---
+/**
+ * A tickable checklist with a "3 / 8" counter in its heading.
+ *
+ * `group` is load-bearing: checked state is stored under
+ * `th-guide-2027:{group}:{index}`, where index is the checkbox's position in
+ * this list. Renaming a group or reordering items silently resets what a
+ * reader has already ticked off — treat both as breaking changes.
+ */
+interface Props {
+  group: string;
+  title: string;
+}
+
+const { group, title } = Astro.props;
+---
+
+<div class="cl-head"><h3 style="margin:0">{title}</h3><span class="cnt" data-cnt={group}></span></div>
+<div class="check" data-group={group}><slot /></div>
