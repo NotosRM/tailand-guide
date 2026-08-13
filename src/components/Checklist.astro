@@ -10,10 +10,12 @@
 interface Props {
   group: string;
   title: string;
+  /** Marks a list whose items are prohibitions rather than tasks. */
+  crit?: boolean;
 }
 
-const { group, title } = Astro.props;
+const { group, title, crit = false } = Astro.props;
 ---
 
-<div class="cl-head"><h3 style="margin:0">{title}</h3><span class="cnt" data-cnt={group}></span></div>
+<div class="cl-head"><h3 style="margin:0" class:list={[crit && 'crit']}>{title}</h3><span class="cnt" data-cnt={group}></span></div>
 <div class="check" data-group={group}><slot /></div>

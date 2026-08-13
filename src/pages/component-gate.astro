@@ -26,6 +26,7 @@ import Section from '../components/Section.astro';
     <div id="card-plain"><Card>X</Card></div>
     <div id="card-go"><Card variant="go"><Fragment slot="title">T <span class="ok">V</span></Fragment>X</Card></div>
     <div id="card-warn"><Card variant="warn"><Fragment slot="title">T</Fragment>X</Card></div>
+    <div id="card-styled"><Card style="margin-top:18px"><Fragment slot="title">T</Fragment>X</Card></div>
 
     <div id="call-plain"><Call>X</Call></div>
     <div id="call-risk"><Call variant="risk">📅 <b>B</b> X</Call></div>
@@ -48,6 +49,9 @@ import Section from '../components/Section.astro';
         <CheckItem>A</CheckItem>
         <CheckItem crit>B <b>C</b></CheckItem>
       </Checklist>
+    </div>
+    <div id="checklist-crit">
+      <Checklist group="k3" title="Не берём никогда" crit><CheckItem>A</CheckItem></Checklist>
     </div>
 
     <div id="section">

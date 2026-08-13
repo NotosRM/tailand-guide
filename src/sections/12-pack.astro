@@ -1,126 +1,133 @@
-<section id="pack" data-t="паклист вещи собрать чемодан аптечка">
-  <div class="eyebrow"><span class="n">12</span> Пак-лист <span class="rule"></span> и спецзадания</div>
+---
+import Call from '../components/Call.astro';
+import Card from '../components/Card.astro';
+import CheckItem from '../components/CheckItem.astro';
+import Checklist from '../components/Checklist.astro';
+import DataTable from '../components/DataTable.astro';
+import Foldable from '../components/Foldable.astro';
+import Grid from '../components/Grid.astro';
+import Price from '../components/Price.astro';
+import Section from '../components/Section.astro';
+---
+
+<Section id="pack" n="12" label="Пак-лист" tail="и спецзадания" tags="паклист вещи собрать чемодан аптечка">
   <h2>Что везём <span class="em">и что делаем обязательно</span></h2>
 
-  <div class="grid g2">
+  <Grid cols={2}>
     <div>
-      <div class="cl-head"><h3 style="margin:0">Обязательно</h3><span class="cnt" data-cnt="k1"></span></div>
-      <div class="check" data-group="k1">
-        <label><input type="checkbox"><span>Загранпаспорт (6+ мес) и его копии</span></label>
-        <label><input type="checkbox"><span>Распечатки: TDAC QR, страховка, брони, обратный билет</span></label>
-        <label><input type="checkbox"><span>МВУ (с категорией «A», если планируется байк)</span></label>
-        <label><input type="checkbox"><span>Наличные USD $500–1 000 новыми купюрами</span></label>
-        <label><input type="checkbox"><span>Пауэрбанк — не более 2 штук, в ручную кладь</span></label>
-        <label><input type="checkbox"><span>Аптечка + рецепты с переводом на английский</span></label>
-        <label><input type="checkbox"><span>Блок сигарет — <b>каждый свой, в своей сумке</b> (200 шт на человека)</span></label>
-        <label><input type="checkbox"><span>Зажигалка — одна, при себе или в ручной клади. В чемодан нельзя</span></label>
-        <label><input type="checkbox"><span>Санскрин <b>reef safe</b> из России — в морских нацпарках запрещены четыре фильтра</span></label>
-      </div>
-      <div class="cl-head"><h3 style="margin:0">Полезно</h3><span class="cnt" data-cnt="k2"></span></div>
-      <div class="check" data-group="k2">
-        <label><input type="checkbox"><span>Кроксы/сандалии + кроссовки для трекинга и скал</span></label>
-        <label><input type="checkbox"><span>Лёгкий хлопок и вискоза; лён в тропиках жарковат</span></label>
-        <label><input type="checkbox"><span>Очки, кепка, лёгкий дождевик</span></label>
-        <label><input type="checkbox"><span>Драйбег для лодок и вечеринок на пляже</span></label>
-        <label><input type="checkbox"><span>Своя маска для снорклинга, если брезгливы</span></label>
-        <label><input type="checkbox"><span>Рашгард с длинным рукавом — дешевле, чем литр санскрина на 18 дней</span></label>
-        <label><input type="checkbox"><span>Штаны и футболка с рукавом для храмов и Большого дворца</span></label>
-      </div>
-      <div class="cl-head"><h3 style="margin:0" class="crit">Не берём никогда</h3><span class="cnt" data-cnt="k3"></span></div>
-      <div class="check" data-group="k3">
-        <label><input type="checkbox"><span class="crit">Вейп, IQOS, картриджи, жидкости — проверить у всех четверых</span></label>
-        <label><input type="checkbox"><span class="crit">Дрон без регистрации NBTC и CAAT: до <span class="thb" data-b="100000"></span> и 5 лет</span></label>
-        <label><input type="checkbox"><span class="crit">Психотропные препараты без рецепта на английском</span></label>
-        <label><input type="checkbox"><span class="crit">Турбо-зажигалка (jet flame) — запрещена и в багаже, и в салоне</span></label>
-      </div>
+      <Checklist group="k1" title="Обязательно">
+        <CheckItem>Загранпаспорт (6+ мес) и его копии</CheckItem>
+        <CheckItem>Распечатки: TDAC QR, страховка, брони, обратный билет</CheckItem>
+        <CheckItem>МВУ (с категорией «A», если планируется байк)</CheckItem>
+        <CheckItem>Наличные USD $500–1 000 новыми купюрами</CheckItem>
+        <CheckItem>Пауэрбанк — не более 2 штук, в ручную кладь</CheckItem>
+        <CheckItem>Аптечка + рецепты с переводом на английский</CheckItem>
+        <CheckItem>Блок сигарет — <b>каждый свой, в своей сумке</b> (200 шт на человека)</CheckItem>
+        <CheckItem>Зажигалка — одна, при себе или в ручной клади. В чемодан нельзя</CheckItem>
+        <CheckItem>Санскрин <b>reef safe</b> из России — в морских нацпарках запрещены четыре фильтра</CheckItem>
+      </Checklist>
+      <Checklist group="k2" title="Полезно">
+        <CheckItem>Кроксы/сандалии + кроссовки для трекинга и скал</CheckItem>
+        <CheckItem>Лёгкий хлопок и вискоза; лён в тропиках жарковат</CheckItem>
+        <CheckItem>Очки, кепка, лёгкий дождевик</CheckItem>
+        <CheckItem>Драйбег для лодок и вечеринок на пляже</CheckItem>
+        <CheckItem>Своя маска для снорклинга, если брезгливы</CheckItem>
+        <CheckItem>Рашгард с длинным рукавом — дешевле, чем литр санскрина на 18 дней</CheckItem>
+        <CheckItem>Штаны и футболка с рукавом для храмов и Большого дворца</CheckItem>
+      </Checklist>
+      <Checklist group="k3" title="Не берём никогда" crit>
+        <CheckItem crit>Вейп, IQOS, картриджи, жидкости — проверить у всех четверых</CheckItem>
+        <CheckItem crit>Дрон без регистрации NBTC и CAAT: до <Price b="100000" /> и 5 лет</CheckItem>
+        <CheckItem crit>Психотропные препараты без рецепта на английском</CheckItem>
+        <CheckItem crit>Турбо-зажигалка (jet flame) — запрещена и в багаже, и в салоне</CheckItem>
+      </Checklist>
     </div>
     <div>
-      <div class="cl-head"><h3 style="margin:0">Спецзадания компании</h3><span class="cnt" data-cnt="k4"></span></div>
-      <div class="check" data-group="k4">
-        <label><input type="checkbox"><span>Муай тай на стадионе Раджадамнёрн</span></label>
-        <label><input type="checkbox"><span>PADI Open Water на Ко Тао — вчетвером</span></label>
-        <label><input type="checkbox"><span>Full Moon Party 22.01.2027</span></label>
-        <label><input type="checkbox"><span>Скалолазание на Райлее</span></label>
-        <label><input type="checkbox"><span>Симиланы — дайв или снорк</span></label>
-        <label><input type="checkbox"><span>Лобстеры на рынке Раваи (готовка в кафе напротив ~<span class="thb" data-b="100"></span>)</span></label>
-        <label><input type="checkbox"><span>Уличная еда и ночной рынок в Чайнатауне</span></label>
-        <label><input type="checkbox"><span>Закат на мысе Промтеп</span></label>
-        <label><input type="checkbox"><span>Массаж после каждого активного дня</span></label>
-      </div>
-      <div class="card" style="margin-top:18px"><h4>Этикет в двух строчках</h4>
+      <Checklist group="k4" title="Спецзадания компании">
+        <CheckItem>Муай тай на стадионе Раджадамнёрн</CheckItem>
+        <CheckItem>PADI Open Water на Ко Тао — вчетвером</CheckItem>
+        <CheckItem>Full Moon Party 22.01.2027</CheckItem>
+        <CheckItem>Скалолазание на Райлее</CheckItem>
+        <CheckItem>Симиланы — дайв или снорк</CheckItem>
+        <CheckItem>Лобстеры на рынке Раваи (готовка в кафе напротив ~<Price b="100" />)</CheckItem>
+        <CheckItem>Уличная еда и ночной рынок в Чайнатауне</CheckItem>
+        <CheckItem>Закат на мысе Промтеп</CheckItem>
+        <CheckItem>Массаж после каждого активного дня</CheckItem>
+      </Checklist>
+      <Card style="margin-top:18px"><Fragment slot="title">Этикет в двух строчках</Fragment>
         <p>Не кричать: гнев здесь — потеря лица, после крика договориться уже невозможно.
           Не трогать за голову, не показывать ногой, не наступать на купюры.
           В храме — плечи и колени закрыты.</p>
-      </div>
+      </Card>
     </div>
-  </div>
+  </Grid>
 
-  <div class="call risk">🚬 <b>Сигареты: каждый несёт свой блок в своей сумке.</b> Норма — <b>200 штук (1 блок)</b>
+  <Call variant="risk">🚬 <b>Сигареты: каждый несёт свой блок в своей сумке.</b> Норма — <b>200 штук (1 блок)</b>
     на человека, и таможня считает владельцем <b>того, в чьей сумке лежит</b>. Четыре блока в одном чемодане —
     это одно лицо с 800 сигаретами, то есть превышение в 4 раза. Штраф в «зелёном коридоре» назначают на месте:
     <b>10–15-кратная стоимость</b> изъятого. Алкоголь считается так же: <b>1 литр</b> на человека суммарно,
-    включая купленный в дьюти-фри уже после вылета.</div>
+    включая купленный в дьюти-фри уже после вылета.</Call>
 
   <h3>Багаж: что реально влезает</h3>
-  <div class="tw"><table>
+  <DataTable>
     <tr><th>Перевозчик</th><th>Ручная кладь</th><th>Багаж</th><th>Что учесть</th></tr>
     <tr><td>Аэрофлот, эконом</td><td>10 кг, 55×40×25</td><td>1 место 23 кг («Бюджет», «Оптимум»)</td><td>Тариф <b>«Лайт» — без багажа вообще</b>, только ручная кладь. Проверить тариф до покупки</td></tr>
     <tr><td>AirAsia (Бангкок → Краби)</td><td>7 кг вместе с личной вещью</td><td>Не входит в базовый тариф</td><td>Багаж докупать <b>онлайн при покупке</b>: в аэропорту дороже в разы</td></tr>
     <tr><td>Thai Lion Air</td><td>7 кг, 56×36×23</td><td>10 кг на внутренних</td><td>Докупка не позднее чем за 3 часа до вылета</td></tr>
     <tr><td>Nok Air</td><td>7 кг на два места</td><td>15 кг на внутренних</td><td>Самая щедрая норма из тайских лоукостеров</td></tr>
     <tr><td>Паромы и Lomprayah</td><td colspan="2">Формально 1 место + ручная кладь</td><td>Вес почти не проверяют, но чемодан кидают в общую кучу — драйбег для техники</td></tr>
-  </table></div>
+  </DataTable>
 
-  <div class="call risk">💊 <b>Лекарства: где проходит граница.</b> Обычная аптечка вопросов не вызывает.
+  <Call variant="risk">💊 <b>Лекарства: где проходит граница.</b> Обычная аптечка вопросов не вызывает.
     Проблемы начинаются с психотропных и наркотических: <b>до 30 дней запаса</b> — можно без разрешения,
     но <b>с рецептом или справкой врача на английском</b> при себе. От <b>31 до 90 дней</b> — нужно
     разрешение <b>Thai FDA (форма IC-2)</b>, подаётся минимум за <b>15 дней</b> до вылета. Наркотические
     препараты (категория 2) — разрешение обязательно плюс <b>декларация на въезде</b>.
     Сюда попадают обычные для России вещи: сильные снотворные, транквилизаторы, некоторые обезболивающие
-    и препараты от СДВГ. Везём в оригинальной упаковке, а не россыпью в органайзере.</div>
+    и препараты от СДВГ. Везём в оригинальной упаковке, а не россыпью в органайзере.</Call>
 
-  <div class="call tip">💵 <b>Наличные и таможня.</b> На въезде в Таиланд декларировать нужно суммы
+  <Call variant="tip">💵 <b>Наличные и таможня.</b> На въезде в Таиланд декларировать нужно суммы
     <b>от $15 000</b> (или эквивалент) на человека — эта цифра стоит в таможенной декларации.
     Наши $500–1 000 на человека проходят молча. Из России без декларирования вывозят
     <b>до $10 000</b> на человека — общая норма, проверить перед вылетом.
-    Отдельно помним про <b>proof of funds 10 000 ฿</b> на человека для безвизового въезда (раздел 05).</div>
+    Отдельно помним про <b>proof of funds 10 000 ฿</b> на человека для безвизового въезда (раздел 05).</Call>
 
   <h3 class="faq-h">Частые вопросы</h3>
-  <details class="faq"><summary>Сколько сигарет можно везти в Таиланд?</summary>
+  <Foldable faq><Fragment slot="summary">Сколько сигарет можно везти в Таиланд?</Fragment>
     <p><b>200 штук — один блок — на человека</b>, и каждый везёт свой в своей сумке. Всё сверх нормы
       изымают со штрафом в 10–15 раз от стоимости. Пачка на месте стоит
-      <span class="thb" data-b="70-120"></span>, так что блок с собой окупается, а второй — уже нет.</p></details>
-  <details class="faq"><summary>Можно ли взять зажигалку в самолёт?</summary>
+      <Price b="70-120" />, так что блок с собой окупается, а второй — уже нет.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Можно ли взять зажигалку в самолёт?</Fragment>
     <p><b>Одну</b> обычную или Zippo — при себе или в ручной клади. В сдаваемый багаж нельзя.
       Турбо-зажигалки (jet flame, «горелки») запрещены везде. Спички-безопасные — только при себе.
-      Зажигалки продаются в любом 7-Eleven — проще купить на месте, чем спорить на досмотре.</p></details>
-  <details class="faq"><summary>Что нельзя провозить в ручной клади?</summary>
+      Зажигалки продаются в любом 7-Eleven — проще купить на месте, чем спорить на досмотре.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Что нельзя провозить в ручной клади?</Fragment>
     <p>Жидкости больше 100 мл в одной ёмкости (всё в одном прозрачном пакете до 1 л), любые ножи и
       мультитулы, аэрозоли-баллончики. Наоборот — <b>только</b> в ручной клади: пауэрбанки (не более 2 штук,
       использовать на борту запрещено с 27.03.2026), запасные аккумуляторы, зажигалка, техника.
-      И главное: <b>вейпов не должно быть ни в каком багаже</b> — это уже не про авиацию, а про тайскую полицию.</p></details>
-  <details class="faq"><summary>Нужна ли справка на лекарства?</summary>
+      И главное: <b>вейпов не должно быть ни в каком багаже</b> — это уже не про авиацию, а про тайскую полицию.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Нужна ли справка на лекарства?</Fragment>
     <p>Для обычной аптечки — нет. Для психотропных до 30 дней запаса — <b>рецепт или справка врача
       на английском</b>. От 31 до 90 дней — разрешение Thai FDA (форма IC-2) за 15 дней до вылета.
-      Наркотические — разрешение плюс декларация на границе. Всё — в аптечной упаковке с этикеткой.</p></details>
-  <details class="faq"><summary>Какой солнцезащитный крем брать?</summary>
+      Наркотические — разрешение плюс декларация на границе. Всё — в аптечной упаковке с этикеткой.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Какой солнцезащитный крем брать?</Fragment>
     <p>С маркировкой <b>reef safe</b> и без оксибензона, октиноксата, 4-метилбензилиден камфоры и
-      бутилпарабена: в морских нацпарках за них штраф <b>до <span class="thb" data-b="100000"></span></b>.
+      бутилпарабена: в морских нацпарках за них штраф <b>до <Price b="100000" /></b>.
       Берём из России — на Пхукете «правильный» санскрин дороже и его надо искать.
-      Дешевле всего рашгард с длинным рукавом: на 18 дней он заменяет несколько тюбиков.</p></details>
-  <details class="faq"><summary>Сколько наличных брать с собой?</summary>
+      Дешевле всего рашгард с длинным рукавом: на 18 дней он заменяет несколько тюбиков.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Сколько наличных брать с собой?</Fragment>
     <p><b>$500–1 000 на человека</b> новыми купюрами: карты РФ в Таиланде не работают, а доллары меняются
       по лучшему курсу, чем рубли. Декларировать на въезде надо только суммы от $15 000, из России без
       декларации вывозят до $10 000. На границе могут спросить <b>10 000 ฿</b> на человека — это отдельная
-      история, см. раздел 05.</p></details>
-  <details class="faq"><summary>Хватит ли ручной клади на 18 дней?</summary>
+      история, см. раздел 05.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Хватит ли ручной клади на 18 дней?</Fragment>
     <p>Хватит, если внутренний перелёт один: в тропиках нужны 4–5 футболок, шорты, штаны и рашгард,
-      стирка в прачечной стоит <span class="thb" data-b="60-100"></span> за килограмм в Бангкоке и
-      <span class="thb" data-b="80-150"></span> на островах, готово за день.
+      стирка в прачечной стоит <Price b="60-100" /> за килограмм в Бангкоке и
+      <Price b="80-150" /> на островах, готово за день.
       Но у AirAsia лимит ручной клади <b>7 кг вместе с рюкзаком</b>, и его взвешивают — считайте вес
-      техники и подарков заранее.</p></details>
-  <details class="faq"><summary>Что купить на месте, а не везти?</summary>
+      техники и подарков заранее.</p></Foldable>
+  <Foldable faq><Fragment slot="summary">Что купить на месте, а не везти?</Fragment>
     <p>Шлёпки, полотенце, дождевик, зажигалки, средство от комаров, шампуни — всё это в 7-Eleven
       и Big C дешевле российского. Везти стоит только то, чего там либо нет, либо оно втридорога:
-      reef safe санскрин, свои лекарства, нормальные кроссовки, маску для снорклинга и драйбег.</p></details>
-</section>
+      reef safe санскрин, свои лекарства, нормальные кроссовки, маску для снорклинга и драйбег.</p></Foldable>
+</Section>

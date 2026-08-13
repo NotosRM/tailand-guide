@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "gate": "node scripts/component-gate.mjs",
-    "diff": "node scripts/text-diff.mjs"
+    "diff": "node scripts/text-diff.mjs",
+    "verify": "npm run build && npm run diff"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

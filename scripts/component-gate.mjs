@@ -29,6 +29,7 @@ const EXPECTED = {
   'card-plain': '<div class="card">X</div>',
   'card-go': '<div class="card go"><h4>T <span class="ok">V</span></h4>X</div>',
   'card-warn': '<div class="card warn"><h4>T</h4>X</div>',
+  'card-styled': '<div class="card" style="margin-top:18px"><h4>T</h4>X</div>',
 
   'call-plain': '<div class="call">X</div>',
   'call-risk': '<div class="call risk">📅 <b>B</b> X</div>',
@@ -50,6 +51,13 @@ const EXPECTED = {
     '<div class="check" data-group="p1">' +
     '<label><input type="checkbox"><span>A</span></label>' +
     '<label><input type="checkbox"><span class="crit">B <b>C</b></span></label>' +
+    '</div>',
+
+  'checklist-crit':
+    '<div class="cl-head"><h3 style="margin:0" class="crit">Не берём никогда</h3>' +
+    '<span class="cnt" data-cnt="k3"></span></div>' +
+    '<div class="check" data-group="k3">' +
+    '<label><input type="checkbox"><span>A</span></label>' +
     '</div>',
 
   section:

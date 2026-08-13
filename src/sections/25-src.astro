@@ -1,8 +1,11 @@
-<section id="src" data-t="источники ссылки проверка достоверность">
-  <div class="eyebrow"><span class="n">25</span> Источники <span class="rule"></span> август 2026</div>
+---
+import Foldable from '../components/Foldable.astro';
+import Section from '../components/Section.astro';
+---
+
+<Section id="src" n="25" label="Источники" tail="август 2026" tags="источники ссылки проверка достоверность">
   <h2>Откуда цифры</h2>
-  <details open>
-    <summary>Виза, въезд, законы</summary>
+  <Foldable open><Fragment slot="summary">Виза, въезд, законы</Fragment>
     <ul class="src">
       <li><a href="https://www.tatnews.org/2026/07/thai-cabinet-approves-updated-visa-measures-pending-royal-gazette-publication/">TAT Newsroom — визовые меры ждут Royal Gazette (июль 2026)</a></li>
       <li><a href="https://www.tatnews.org/2026/07/thailand-entry-reminder-on-proof-of-funds-for-foreign-visitors/">TAT — напоминание о подтверждении средств (06.07.2026)</a></li>
@@ -25,9 +28,8 @@
       <li><a href="https://www.thethailandlife.com/box-jellyfish-thailand">Кубомедузы: где, когда, что делать</a> · <a href="https://oxaphangan.com/box-jellyfish-in-koh-phangan-what-every-visitor-should-know/">Медузы на Пангане</a></li>
       <li><a href="https://www.smartraveller.gov.au/destinations/asia/thailand">Smartraveller — актуальные предупреждения по Таиланду</a> · <a href="https://travel.gc.ca/destinations/thailand">Travel.gc.ca</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Деньги, сезон, перелёты</summary>
+  </Foldable>
+  <Foldable><Fragment slot="summary">Деньги, сезон, перелёты</Fragment>
     <ul class="src">
       <li><a href="https://finance.mail.ru/currency/cbrf/thb/">Курс THB/RUB по ЦБ РФ</a></li>
       <li><a href="https://frankmedia.ru/210785">Frank Media — какие карты работают у россиян в Таиланде</a> · <a href="https://kochevnik.digital/thailand/kak-rasplachivatsya/">kochevnik.digital</a></li>
@@ -43,9 +45,8 @@
       <li><a href="https://www.nationthailand.com/news/tourism/40066481">Nation Thailand — сбор с прилетающих 300–500 ฿ с начала 2027</a> · <a href="https://travelmole.com/news/thailand-implementation-new-entry-tax">TravelMole — как будут собирать</a></li>
       <li><a href="https://www.thainationalparks.com/mu-ko-similan-national-park">Симиланы — сезон 15.10.2026–15.05.2027</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Активности, жильё, цены</summary>
+  </Foldable>
+  <Foldable><Fragment slot="summary">Активности, жильё, цены</Fragment>
     <ul class="src">
       <li><a href="https://djmag.com/top100clubs/2026/67/void">DJ Mag Top 100 Clubs 2026 — VOID (#67)</a> · <a href="https://djmag.com/top100clubs/2026/71/club-khaosan">The Club Khaosan (#71)</a> · <a href="https://djmag.com/top100clubs/2026/50/atlas-superclub-bangkok">Atlas Superclub (#50)</a> · <a href="https://edm-addicts.com/news/thailand-has-7-clubs-in-dj-mag-top-100-clubs-2026-making-it-the-top-country-in-asia">Illuzion (Пхукет) — #9 в мире</a></li>
       <li><a href="https://coconuts.co/bangkok/news/here-are-the-3-entertainment-zones-in-bangkok-that-can-open-till-4am/">Зоны Бангкока с закрытием в 04:00</a> · <a href="https://thethaiger.com/hot-news/politics/pm-anutin-pushes-4am-pub-hours-and-nationwide-booze-revamp">Thaiger — Анутин и отмена зонирования (не принято на 08.2026)</a></li>
@@ -90,9 +91,8 @@
       <li><a href="https://www.thaityr.ru/tm-30-chto-eto-i-zachem-poluchat-v-tailande/">TM30: кто подаёт и какие штрафы</a> · <a href="http://union.travel/ru/news/chto_takoe_tm30_kak_tailand_sledit_za_inostrancami/">union.travel — разбор TM30</a></li>
       <li><a href="https://amazing-bangkok.com/en/stay/deposit/">Депозит при заселении в тайском отеле</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Связь, багаж, лекарства</summary>
+  </Foldable>
+  <Foldable><Fragment slot="summary">Связь, багаж, лекарства</Fragment>
     <ul class="src">
       <li><a href="https://thailandesim.com/mobile-operators/dtac/">Тарифы тайских операторов 2026</a> · <a href="https://go2-thailand.com/travel-guides/sim-card-thailand/">SIM и eSIM: цены, аэропорт против города</a></li>
       <li><a href="https://simology.io/blog/sim-registration-country-top-30-destinations-do-you-need-id-2026">Регистрация SIM по паспорту, до 5 номеров</a> · <a href="https://www.traveltomtom.net/destinations/asia/thailand/best-thailand-tourist-sim">Traveltomtom — покупка SIM туристом</a></li>
@@ -106,9 +106,8 @@
       <li><a href="https://www.thailand.go.th/issue-focus-detail/009-010">Ввоз валюты в Таиланд: декларация от $15 000 (офиц.)</a> · <a href="https://thethaiger.com/travel/guides-travel/arriving-in-thailand-with-too-much-cash-heres-what-to-do">Thaiger — как декларировать наличные</a></li>
       <li><a href="https://www.laundry-service-bangkok.com/blog/how-much-does-laundry-cost-in-thailand-2026-guide">Стоимость стирки по килограммам 2026</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Быт: еда, аптеки, шопинг, пляжи, ловушки</summary>
+  </Foldable>
+  <Foldable><Fragment slot="summary">Быт: еда, аптеки, шопинг, пляжи, ловушки</Fragment>
     <ul class="src">
       <li><a href="https://phuketplus.info/en/blogs/helpful-information/food-poisoning-in-thailand-what-tourists-should-do">Отравление: что делать туристу</a> · <a href="https://healthdeliver.asia/best-otc-medicines-for-diarrhea-and-food-poisoning-in-thailand/">HealthDeliver — OTC-препараты</a></li>
       <li><a href="https://www.pacificprime.com/blog/best-thailand-private-hospitals-for-expats.html">Лучшие частные госпитали Таиланда</a> · <a href="https://www.bangkokhospital.com/en/phuket/visit/insurance-bpk">Bangkok Hospital Phuket — страховой отдел</a></li>
@@ -158,9 +157,8 @@
       <li><a href="https://www.chiangraitimes.com/health/dengue-fever-in-thailand-2026/">Денге в Таиланде 2026: сезонность и риски</a></li>
       <li><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/guidance-for-travelers-under-treatment-carrying-personal-medications-containing-narcotic-drugs-into-/">FDA Таиланда — ввоз личных лекарств (форма IC-2)</a> · <a href="https://thaiembassy.se/en/tourism/restricted-medicine/">Посольство Таиланда — ограниченные препараты</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Язык, ловушки, достопримечательности (разделы 19–21)</summary>
+  </Foldable>
+  <Foldable><Fragment slot="summary">Язык, ловушки, достопримечательности (разделы 19–21)</Fragment>
     <ul class="src">
       <li><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/fact-sheets/2025/ef-epi-fact-sheet-thailand-english.pdf">EF EPI 2025 — Таиланд 116/123, «очень низкий» уровень (PDF)</a> · <a href="https://thethaiger.com/news/national/thailand-english-proficiency-2025">Thaiger — разбор индекса</a></li>
       <li><a href="https://www.pattayamail.com/thailandnews/tourist-police-hotline-1155-and-assistance-available-around-the-clock-471776">Pattaya Mail — 1155 круглосуточно, переводчики на 5 языках включая русский</a> · <a href="https://www.tourismthailand.org/Articles/1155">TAT — что делает туристическая полиция</a> · <a href="https://www.tatnews.org/2024/12/stay-connected-and-safe-in-thailand-with-the-thailand-tourist-police-app/">TAT — приложение Thailand Tourist Police, SOS с геолокацией</a></li>
@@ -182,9 +180,8 @@
       <li><a href="https://www.phuket101.net/promthep-cape/">Промтеп: время заката, парковка забита к 17:30</a> · <a href="https://www.phuket101.net/phuket-walking-street/">Lard Yai — только воскресенье 16:00–22:00</a></li>
       <li><a href="https://www.weseektravel.com/tiger-cave-temple/">Ват Тхам Суа: 1 260 ступеней, когда идти</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Быт, консульства, план Б (разделы 22–24)</summary>
+  </Foldable>
+  <Foldable><Fragment slot="summary">Быт, консульства, план Б (разделы 22–24)</Fragment>
     <ul class="src">
       <li><a href="https://www.worldstandards.eu/electricity/plug-voltage-by-country/thailand/">worldstandards — розетки Таиланда: гибридные A/B/C/F/O, 230 В</a> · <a href="https://www.power-plugs-sockets.com/us/thailand/">power-plugs-sockets — нужен ли переходник</a></li>
       <li><a href="https://www.laundry-service-bangkok.com/blog/how-much-does-laundry-cost-in-thailand-2026-guide">Цены на стирку 2026: 60–90 ฿/кг у уличной прачечной против 150–300 ฿ за вещь в отеле</a> · <a href="https://backpackbob.com/thailand-laundry">Backpack Bob — как это устроено на практике</a></li>
@@ -192,5 +189,5 @@
       <li><a href="https://oneyearinthailand.com/articles/16112-konsulstvo-rossii-na-phukete-tailand">Генконсульство на Пхукете: адрес, телефон, округ</a> · <a href="https://www.novostiphuketa.asia/genkonsulstvo-rossii-na-phukete-nachinaet-vydachu-zagranpasportov-18162.php">Новости Пхукета — генконсульство выдаёт загранпаспорта</a></li>
       <li><a href="https://www.nationthailand.com/news/tourism/40066481">Nation Thailand — сбор с прилетающих нацелен на начало 2027</a></li>
     </ul>
-  </details>
-</section>
+  </Foldable>
+</Section>

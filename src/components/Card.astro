@@ -5,12 +5,14 @@
  */
 interface Props {
   variant?: 'go' | 'warn';
+  /** Escape hatch for the one card that stands outside a grid and needs its own spacing. */
+  style?: string;
 }
 
-const { variant } = Astro.props;
+const { variant, style } = Astro.props;
 const hasTitle = Astro.slots.has('title');
 ---
 
 {/* Written on one line on purpose: a newline here survives as a stray space in
     the output, and the original markup has none between the heading and body. */}
-<div class:list={['card', variant]}>{hasTitle && <h4><slot name="title" /></h4>}<slot /></div>
+<div class:list={['card', variant]} style={style}>{hasTitle && <h4><slot name="title" /></h4>}<slot /></div>
