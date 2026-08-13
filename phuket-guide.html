@@ -1,0 +1,558 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пхукет 2026 — гайд для компании</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#072a2e;          /* deep andaman */
+    --ink2:#0b3a3f;         /* panel */
+    --ink3:#0f4a4f;         /* raised */
+    --sand:#f3ead8;         /* text warm */
+    --sand-dim:#c9d6cf;     /* muted */
+    --mango:#ffb43a;        /* sun accent */
+    --mango-deep:#f59323;
+    --coral:#ff6f61;        /* warnings */
+    --aqua:#54d1c1;         /* water highlight */
+    --line:rgba(243,234,216,.14);
+    --disp:'Bricolage Grotesque',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+    --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(255,180,58,.14), transparent 55%),
+      radial-gradient(90% 70% at 0% 110%, rgba(84,209,193,.12), transparent 55%),
+      var(--ink);
+    color:var(--sand);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  .deck{height:100vh;width:100vw;position:relative}
+
+  .slide{
+    position:absolute;inset:0;
+    display:none;
+    flex-direction:column;
+    padding:clamp(22px,4.2vw,68px);
+    padding-bottom:92px;
+    animation:rise .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .slide.on{display:flex}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+  /* eyebrow */
+  .eyebrow{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--sand-dim);
+    margin-bottom:auto;
+  }
+  .eyebrow .idx{color:var(--mango)}
+  .eyebrow .rule{flex:1;height:1px;background:var(--line)}
+  .eyebrow .route{color:var(--aqua)}
+
+  h1{font-family:var(--disp);font-weight:700;line-height:.98;letter-spacing:-.02em}
+  h2{font-family:var(--disp);font-weight:700;font-size:clamp(26px,4.3vw,50px);line-height:1.02;letter-spacing:-.015em;margin:18px 0 6px}
+  h2 .em{color:var(--mango)}
+  .sub{color:var(--sand-dim);font-size:clamp(14px,1.5vw,17px);max-width:60ch;margin-bottom:22px}
+  .content{margin-top:26px;overflow:auto}
+
+  /* cover */
+  .cover{justify-content:center}
+  .cover .kicker{font-family:var(--mono);color:var(--aqua);letter-spacing:.24em;text-transform:uppercase;font-size:13px;margin-bottom:20px}
+  .cover h1{font-size:clamp(52px,12vw,150px)}
+  .cover h1 .sun{color:var(--mango)}
+  .cover .lead{font-size:clamp(16px,2vw,22px);color:var(--sand);max-width:52ch;margin:26px 0 34px;line-height:1.45}
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{
+    font-family:var(--mono);font-size:13px;padding:9px 15px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(243,234,216,.04);color:var(--sand)
+  }
+  .chip b{color:var(--mango);font-weight:700}
+
+  /* grid cards */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:linear-gradient(180deg,rgba(243,234,216,.055),rgba(243,234,216,.02));
+    border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+  }
+  .card h3{font-family:var(--disp);font-weight:600;font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);flex:none}
+  .card p{font-size:14.5px;line-height:1.5;color:var(--sand-dim)}
+  .card p b{color:var(--sand);font-weight:600}
+  .card .num{color:var(--mango);font-family:var(--mono);font-weight:700}
+  .card.warn{border-color:rgba(255,111,97,.4);background:linear-gradient(180deg,rgba(255,111,97,.1),rgba(255,111,97,.03))}
+  .card.warn h3 .dot{background:var(--coral)}
+  .card.go{border-color:rgba(255,180,58,.4);background:linear-gradient(180deg,rgba(255,180,58,.1),rgba(255,180,58,.03))}
+  .card.go h3 .dot{background:var(--mango)}
+
+  ul.clean{list-style:none;display:flex;flex-direction:column;gap:10px}
+  ul.clean li{font-size:15px;line-height:1.45;padding-left:22px;position:relative;color:var(--sand-dim)}
+  ul.clean li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:2px;background:var(--mango);transform:rotate(45deg)}
+  ul.clean li b{color:var(--sand);font-weight:600}
+  ul.clean li .n{color:var(--mango);font-family:var(--mono);font-weight:700;font-size:14px}
+  ul.clean li.bad::before{background:var(--coral)}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:400}
+  td .rub{color:var(--mango);font-family:var(--mono);font-weight:700;white-space:nowrap}
+  tr.total td{border-top:2px solid var(--mango);border-bottom:none;font-weight:600;color:var(--sand)}
+  tr.total td .rub{font-size:16px}
+
+  .callout{
+    margin-top:16px;border-left:3px solid var(--mango);
+    background:rgba(255,180,58,.08);padding:14px 18px;border-radius:0 12px 12px 0;
+    font-size:14.5px;line-height:1.5
+  }
+  .callout.risk{border-color:var(--coral);background:rgba(255,111,97,.09)}
+  .callout b{color:var(--sand)}
+
+  /* progress: island hop */
+  .nav{
+    position:fixed;left:0;right:0;bottom:0;height:72px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(22px,4vw,68px);
+    background:linear-gradient(0deg,rgba(7,42,46,.92),transparent);
+    z-index:20;
+  }
+  .hop{display:flex;align-items:center;gap:0;flex:1;max-width:640px;margin:0 24px}
+  .hop button{
+    -webkit-appearance:none;appearance:none;border:none;background:none;cursor:pointer;
+    flex:1;height:24px;position:relative;padding:0
+  }
+  .hop button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:7px;height:7px;border-radius:50%;background:rgba(243,234,216,.28);transition:.25s}
+  .hop button::before{content:"";position:absolute;left:-50%;top:50%;width:100%;height:1px;background:var(--line)}
+  .hop button:first-child::before{display:none}
+  .hop button.done::after{background:var(--aqua)}
+  .hop button.cur::after{background:var(--mango);width:13px;height:13px;box-shadow:0 0 0 4px rgba(255,180,58,.18)}
+  .arrows{display:flex;gap:8px}
+  .arrows button,.counter{
+    font-family:var(--mono);font-size:13px;color:var(--sand);
+    background:rgba(243,234,216,.06);border:1px solid var(--line);border-radius:10px;
+    height:40px;min-width:44px;cursor:pointer;transition:.2s
+  }
+  .arrows button:hover{background:var(--mango);color:var(--ink);border-color:var(--mango)}
+  .counter{display:flex;align-items:center;padding:0 14px;pointer-events:none}
+  .counter b{color:var(--mango)}
+  .brand{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dim);white-space:nowrap}
+
+  @media (max-width:720px){
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .brand{display:none}
+    .slide{padding-bottom:84px}
+  }
+
+  /* print → PDF */
+  @media print{
+    body,html{height:auto;overflow:visible}
+    .deck{height:auto}
+    .nav{display:none}
+    .slide{position:relative;display:flex!important;inset:auto;min-height:100vh;page-break-after:always;animation:none;padding-bottom:40px}
+    .content{overflow:visible}
+  }
+</style>
+
+<div class="deck" id="deck">
+
+  <!-- 1 COVER -->
+  <section class="slide on cover">
+    <div class="kicker">Андаманское море · вторая половина ноября 2026</div>
+    <h1>Пхукет<span class="sun">.</span><br>Гайд для<br>компании</h1>
+    <p class="lead">Всё, что важно четверым взрослым мужчинам на 2 недели: тур, деньги, транспорт, движ и законы, о которые легко обжечься.</p>
+    <div class="chips">
+      <span class="chip">👥 <b>4 человека</b> · 14 дней</span>
+      <span class="chip">💸 бюджет <b>120–200к ₽</b>/чел</span>
+      <span class="chip">💱 курс <b>100฿ ≈ 231₽</b></span>
+      <span class="chip">✈️ <b>MOW → HKT</b> ~9,5 ч</span>
+    </div>
+  </section>
+
+  <!-- 2 SUMMARY / DEADLINES -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">01</span> Краткая сводка<span class="rule"></span><span class="route">дедлайны</span></div>
+    <h2>Три вещи, которые <span class="em">решают всё</span></h2>
+    <p class="sub">Сделаете вовремя — отпуск пройдёт гладко. Пропустите — можно не улететь или попасть на деньги.</p>
+    <div class="content grid g3">
+      <div class="card go"><h3><span class="dot"></span>Бронь тура</h3><p>Ноябрь — старт высокого сезона. Найти <b>4 места на одном рейсе</b> по хорошей цене сложно. Бронируйте в <b>конце сентября</b> (за 1,5–2 мес).</p></div>
+      <div class="card go"><h3><span class="dot"></span>Страховка</h3><p>С <b>29 апреля 2026</b> медстраховка — <b>обязательное условие въезда</b>. Полис на 10 дней ≈ <span class="num">5 000–6 000 ₽</span>.</p></div>
+      <div class="card go"><h3><span class="dot"></span>TDAC</h3><p>Цифровая карта прибытия. Заполняется онлайн <b>не ранее чем за 3 дня</b>. Без QR-кода не пустят на посадку.</p></div>
+    </div>
+    <div class="callout risk">⚠️ Безвиз для россиян (60 дней) планируют сократить до <b>30 дней</b>. Для 14-дневного тура не проблема, но статус проверьте за неделю до вылета.</div>
+  </section>
+
+  <!-- 3 DOCS / VISA -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">02</span> Документы и виза<span class="rule"></span><span class="route">граница</span></div>
+    <h2>На <span class="em">паспортном контроле</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>Что нужно иметь</h3>
+        <ul class="clean">
+          <li><b>Загранпаспорт</b> — действует ещё минимум 6 месяцев</li>
+          <li><b>Безвиз</b> для отдыха до 60 дней (⚠️ возможно 30)</li>
+          <li><b>TDAC</b> + QR-код (за 3 дня до вылета, бесплатно)</li>
+          <li><b>Страховой полис</b> с покрытием COVID-19</li>
+          <li>Обратный билет в рамках срока пребывания</li>
+        </ul>
+      </div>
+      <div class="card warn"><h3><span class="dot"></span>Деньги на границе</h3>
+        <p>Могут выборочно попросить подтвердить платёжеспособность:</p>
+        <ul class="clean" style="margin-top:12px">
+          <li><span class="n">10 000 ฿</span> (~23 100 ₽) на человека</li>
+          <li><span class="n">20 000 ฿</span> на семью/компанию</li>
+        </ul>
+        <p style="margin-top:12px">Без этой суммы наличными или выписки с карты <b>могут отказать во въезде</b>.</p>
+      </div>
+    </div>
+    <div class="callout">Из РФ можно вывозить не более <b>$10 000</b> наличными на человека. Продление пребывания в иммиграционном офисе — пошлина <b>1 900 ฿</b>.</div>
+  </section>
+
+  <!-- 4 FLIGHT / TOUR -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">03</span> Перелёт и тур<span class="rule"></span><span class="route">пакет</span></div>
+    <h2>Что <span class="em">входит в пакет</span>, а что нет</h2>
+    <div class="content grid g2">
+      <div class="card go"><h3><span class="dot"></span>Входит в тур</h3>
+        <ul class="clean">
+          <li>Перелёт туда-обратно (чартер Azur Air, Ikar или «Аэрофлот»)</li>
+          <li>Отель на <b>11–13 ночей</b> + трансфер аэропорт-отель</li>
+          <li><b>Медстраховка</b> и, чаще всего, только завтраки</li>
+          <li>Багаж <b>10–20 кг</b> (у чартеров обычно включён)</li>
+        </ul>
+        <p style="margin-top:12px">Тур на человека из Москвы: <span class="num">77 000–101 000 ₽</span>.</p>
+      </div>
+      <div class="card warn"><h3><span class="dot"></span>Оплачивается отдельно</h3>
+        <ul class="clean">
+          <li class="bad">Депозит в отеле <b>3 000–10 000 ฿</b> (возвратный)</li>
+          <li class="bad">TDAC заполняете <b>сами</b></li>
+          <li class="bad">Нацпарки на островах <b>20–200 ฿</b> наличными</li>
+          <li class="bad">Еда сверх завтраков, экскурсии, транспорт</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout risk">⚠️ <b>Правило чартера:</b> прилетели чартером — обязаны улететь тем же чартером той же авиакомпании. Свободный маршрут — только на регулярных рейсах.</div>
+  </section>
+
+  <!-- 5 MONEY -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">04</span> Деньги<span class="rule"></span><span class="route">валюта · карты</span></div>
+    <h2>Как платить, <span class="em">чтобы не терять на курсе</span></h2>
+    <div class="content grid g3">
+      <div class="card"><h3><span class="dot"></span>Наличные</h3><p>Везите <b>USD или EUR</b>. Купюры <b>$50/$100</b> — курс до 2–3% лучше. Только <b>новая серия (после 2013)</b>, без пятен и надрывов.</p></div>
+      <div class="card"><h3><span class="dot"></span>Где менять</h3><p>Не в аэропорту (плохой курс). Лучшие обменники — <b>Патонг, Пхукет-Таун, Чалонг</b>. В Central Festival банковская зона на <b>4 этаже</b>. Нужен паспорт.</p></div>
+      <div class="card"><h3><span class="dot"></span>Банкоматы</h3><p>Комиссия <span class="num">220–350 ฿</span> (~500–800 ₽) за операцию. Снимайте сразу максимум — <b>до 20 000–30 000 ฿</b>.</p></div>
+      <div class="card warn"><h3><span class="dot"></span>«Мир»</h3><p>Не работает <b>нигде</b> в Таиланде.</p></div>
+      <div class="card"><h3><span class="dot"></span>UnionPay</h3><p>Россельхозбанк и АТБ иногда срабатывают в крупных ТЦ и 7-Eleven (от 200 ฿), но не везде.</p></div>
+      <div class="card go"><h3><span class="dot"></span>Сбер QR</h3><p>В 2026 оплата по тайскому <b>QR через «СберБанк Онлайн»</b> с автоконвертацией в рубли.</p></div>
+    </div>
+    <div class="callout">Быстрый счёт в уме: <b>цену в батах × 2,5</b> ≈ рубли. Мелкие кафе и рынки часто просят наличные или минимальный чек 200–400 ฿ для карты.</div>
+  </section>
+
+  <!-- 6 TRANSPORT choice -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">05</span> Транспорт на острове<span class="rule"></span><span class="route">авто vs байк</span></div>
+    <h2>Для четверых — <span class="em">одна машина</span></h2>
+    <p class="sub">Дороги Пхукета — крутые перевалы и плотный трафик. Для группы авто безопаснее, дешевле в пересчёте и не требует редкой категории прав.</p>
+    <div class="content grid g2">
+      <div class="card go"><h3><span class="dot"></span>Автомобиль · достаточно кат. B</h3>
+        <ul class="clean">
+          <li>Toyota Yaris / Mazda 2: <span class="n">13 300–26 600 ฿</span> за 14 дней (~30 800–61 600 ₽)</li>
+          <li>Кондиционер, сухие вещи в дождь, багаж</li>
+          <li>Брать в аэропорту (HKT) — экономия на трансфере ~800 ฿</li>
+          <li>При приёмке снимите на видео все царапины</li>
+        </ul>
+      </div>
+      <div class="card"><h3><span class="dot"></span>Байк · нужна кат. A</h3>
+        <ul class="clean">
+          <li>Скутер PCX/NMAX: <span class="n">250–500 ฿</span>/сутки (~580–1 150 ₽)</li>
+          <li>Залог $100 или 3 000 ฿ — <b>не паспорт!</b></li>
+          <li>Движение левостороннее, шлем обязателен обоим</li>
+          <li class="bad">Без кат. «А» страховка при ДТП <b>аннулируется</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">Такси-приложения: <b>Grab, Bolt, InDrive</b>. Ночью (22:00–07:00) — только такси, большинство смертельных аварий на байках именно в это время.</div>
+  </section>
+
+  <!-- 7 LICENSE / FINES -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">06</span> Права и штрафы<span class="rule"></span><span class="route">полиция</span></div>
+    <h2>Блокпосты <span class="em">работают активно</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>Какие права нужны</h3>
+        <p>Формально Таиланд признаёт права РФ (Венская конвенция), но на практике полиция и страховые требуют <b>бумажное МВУ образца 1949 года</b>.</p>
+        <p style="margin-top:10px">Для байка — строго <b>открытая категория «А»</b>. Категории «В» и «М» скутер водить не дают.</p>
+      </div>
+      <div class="card warn"><h3><span class="dot"></span>Штрафы (Пхукет)</h3>
+        <ul class="clean">
+          <li>Без МВУ / нужной категории — <span class="n">500–2 000 ฿</span></li>
+          <li>Без шлема — до <span class="n">2 000 ฿</span></li>
+          <li class="bad">Пьяным за рулём (>0.05‰) — до <span class="n">20 000 ฿</span> + тюрьма</li>
+        </ul>
+        <p style="margin-top:12px">После оплаты штрафа обычно дают «иммунитет» на 24 часа.</p>
+      </div>
+    </div>
+    <div class="callout risk">⚠️ Без прав категории «А» при любом ДТП вы <b>виновны по умолчанию</b>, а лечение (может превысить $10 000) оплачиваете сами наличными вперёд.</div>
+  </section>
+
+  <!-- 8 CONNECTIVITY / APPS -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">07</span> Связь и приложения<span class="rule"></span><span class="route">цифра</span></div>
+    <h2>Скачать <span class="em">до вылета</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>SIM и интернет</h3>
+        <ul class="clean">
+          <li>Операторы: <b>AIS, TrueMove H, dtac</b>. Покупать в 7-Eleven, не в аэропорту</li>
+          <li>30 Гб на месяц — <span class="n">199 ฿</span> (~460 ₽); безлимит 30 дней — <span class="n">999 ฿</span></li>
+          <li><b>eSIM</b> заранее: Airalo, Trip.com, МТС</li>
+          <li>Локальная SIM нужна для банковских и крипто-приложений</li>
+        </ul>
+      </div>
+      <div class="card go"><h3><span class="dot"></span>Приложения</h3>
+        <ul class="clean">
+          <li><b>Grab / Bolt / InDrive</b> — такси (Bolt дешевле, но в аэропорту его «не пускают» — вызывать от дороги)</li>
+          <li><b>I Lert U</b> — тревожная кнопка турполиции <span class="n">1155</span></li>
+          <li><b>Klook</b> — экскурсии со скидкой до 30–50%</li>
+          <li><b>12Go</b> — билеты между островами и в Бангкок</li>
+          <li><b>Google Translate</b> — языковой барьер</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 HOUSING / DISTRICTS -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">08</span> Жильё и районы<span class="rule"></span><span class="route">где жить</span></div>
+    <h2>Где базироваться <span class="em">компанией</span></h2>
+    <div class="content grid g3">
+      <div class="card go"><h3><span class="dot"></span>Патонг</h3><p>«Горячее сердце» — вся ночная жизнь, Бангла Роуд, бары и клубы в пешей доступности. Пляж средний, зато всё рядом.</p></div>
+      <div class="card"><h3><span class="dot"></span>Карон / Ката</h3><p>Золотая середина: шикарные пляжи и инфраструктура, до Патонга 15 минут. Карон — знаменитый «скрипучий» песок.</p></div>
+      <div class="card"><h3><span class="dot"></span>Банг Тао</h3><p>Премиум («местная Рублёвка») — виллы и бич-клабы. Для приватности — виллы в Раваи / Най Харн.</p></div>
+    </div>
+    <table style="margin-top:20px">
+      <tr><th>Тип жилья (14 дней, доля на чел. при 4)</th><th>В батах</th><th>В рублях</th></tr>
+      <tr><td>Отель 4* в составе тура</td><td>—</td><td class="rub">~85 000–100 000 ₽</td></tr>
+      <tr><td>Вилла с бассейном (самостоятельно)</td><td>~17 500 ฿</td><td class="rub">~40 500 ₽</td></tr>
+      <tr><td>Гестхаус / бюджетный отель</td><td>~9 000 ฿</td><td class="rub">~21 000 ₽</td></tr>
+    </table>
+    <div class="callout">Депозит при заселении <b>3 000–10 000 ฿</b> за номер. На частной вилле проследите, чтобы хозяин зарегистрировал вас в иммиграции (<b>TM30</b>).</div>
+  </section>
+
+  <!-- 10 FOOD / GROCERIES -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">09</span> Еда и продукты<span class="rule"></span><span class="route">питание</span></div>
+    <h2>Есть <span class="em">вкусно и дёшево</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>Стритфуд и кафе</h3>
+        <ul class="clean">
+          <li>Рис с курицей — <span class="n">50–100 ฿</span> · Пад Тай — <span class="n">70–140 ฿</span></li>
+          <li>Том Ям — <span class="n">100–200 ฿</span> · обед у местных — ~100 ฿</li>
+          <li>Ужин в ресторане на двоих — <span class="n">830–1 650 ฿</span></li>
+          <li>2 лобстера на рынке Раваи — <b>1 000 ฿</b> + готовка 100 ฿</li>
+        </ul>
+      </div>
+      <div class="card"><h3><span class="dot"></span>Супермаркеты</h3>
+        <p>Сети <b>7-Eleven, Lotus's, BigC</b>. Куриное филе 70 ฿/кг, яйца 130 ฿/30 шт, вода <b>5 л за 3 ฿</b> в автомате.</p>
+        <p style="margin-top:10px">Есть и русские продукты: пельмени 380 ฿/кг, бородинский, сметана.</p>
+      </div>
+    </div>
+    <div class="callout risk">💧 Воду из-под крана <b>не пить</b> — только бутилированную. Лёд в кафе обычно безопасен (заводской, в форме цилиндра с дырочкой).</div>
+    <div class="callout">Смета на питание: ~<b>18 500 ฿</b> (≈ 42 800 ₽) на человека за 14 дней с морепродуктами.</div>
+  </section>
+
+  <!-- 11 BEACHES -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">10</span> Пляжи<span class="rule"></span><span class="route">24 пляжа</span></div>
+    <h2>Куда ехать <span class="em">за водой и видом</span></h2>
+    <div class="content grid g3">
+      <div class="card go"><h3><span class="dot"></span>Най Харн</h3><p>Топ-10 пляжей Таиланда: чистейшая вода, белый песок, холмы.</p></div>
+      <div class="card"><h3><span class="dot"></span>Фридом</h3><p>Только лодкой или пешком через джунгли — за это лазурная вода и мало людей.</p></div>
+      <div class="card"><h3><span class="dot"></span>Карон</h3><p>Знаменитый «скрипучий» кварцевый песок, длинная широкая линия.</p></div>
+      <div class="card"><h3><span class="dot"></span>Ката</h3><p>Золотая середина, островки в кадре, первая волна для сёрфинга.</p></div>
+      <div class="card"><h3><span class="dot"></span>Май Кхао</h3><p>Самый длинный на севере — фото самолётов, заходящих на посадку.</p></div>
+      <div class="card"><h3><span class="dot"></span>Банг Тао</h3><p>Престиж: 7 км пляжа и элитные бич-клабы.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 DAY / ISLANDS -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">11</span> День · острова и актив<span class="rule"></span><span class="route">экскурсии</span></div>
+    <h2>Морские <span class="em">выезды и спорт</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>Топ-экскурсии</h3>
+        <ul class="clean">
+          <li><b>Пхи-Пхи</b> и бухта Майя Бэй (в бухте часто нельзя купаться)</li>
+          <li><b>Остров Джеймса Бонда</b> (Ко Тапу)</li>
+          <li><b>Симиланы</b> — открыты с ноября, топ-10 дайвинга мира</li>
+          <li>Смотровые: мыс <b>Промтеп</b>, храм Ват Чалонг</li>
+        </ul>
+      </div>
+      <div class="card go"><h3><span class="dot"></span>Цены</h3>
+        <ul class="clean">
+          <li>Экскурсия на острова (день) — <span class="n">1 100–2 200 ฿</span> (2 500–5 000 ₽)</li>
+          <li>Дайвинг для новичков (2 погружения) — <span class="n">~$115</span> (~10 000 ₽)</li>
+          <li>Каяк (1 час) — <span class="n">~220 ฿</span> · Кабаре — 800–1 500 ฿</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout risk">⚠️ Течения (rip currents) на Кароне/Кате: если тащит в море — плывите <b>вбок, параллельно берегу</b>, не к берегу. Медузы — уксус/лимон у жёлтых палаток спасателей.</div>
+  </section>
+
+  <!-- 13 NIGHT -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">12</span> Ночь · движ<span class="rule"></span><span class="route">после заката</span></div>
+    <h2>Мужская <span class="em">программа</span></h2>
+    <div class="content grid g2">
+      <div class="card go"><h3><span class="dot"></span>Обязательное</h3>
+        <ul class="clean">
+          <li><b>Бангла Роуд</b> (Патонг) — сотни баров, клубы, шоу</li>
+          <li><b>Муай Тай</b> — стадион в Патонге, билет 1 500–2 500 ฿</li>
+          <li><b>Рыбный рынок Раваи</b> — лобстеры на месте</li>
+          <li>Ночные рынки — стритфуд, шашлычки, для смелых сверчки</li>
+        </ul>
+      </div>
+      <div class="card"><h3><span class="dot"></span>Расслабон</h3>
+        <ul class="clean">
+          <li>Тайский массаж: уличный <span class="n">150–300 ฿</span>, салон до 1 000 ฿</li>
+          <li>Шоу ледибоев — фото с артистками <b>~100 ฿</b> за кадр</li>
+        </ul>
+        <p style="margin-top:12px">На Бангла Роуд остерегайтесь зазывал на «пинг-понг шоу».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 HEALTH / SAFETY -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">13</span> Здоровье и безопасность<span class="rule"></span><span class="route">риски</span></div>
+    <h2>Медицина <span class="em">дорогая — берегитесь</span></h2>
+    <div class="content grid g3">
+      <div class="card warn"><h3><span class="dot"></span>Цена ошибки</h3><p>День в госпитале при ротавирусе — <span class="num">40 000 ฿</span> (~92 500 ₽). Многие клиники берут оплату <b>наличными вперёд</b>.</p></div>
+      <div class="card"><h3><span class="dot"></span>Солнце и вода</h3><p>Сгораешь за 10 минут даже через облака — <b>SPF 50+</b> (лучше местный из 7-Eleven). Кран — не пить.</p></div>
+      <div class="card"><h3><span class="dot"></span>Инфекции</h3><p>Ротавирус и лихорадка <b>Денге</b> — репелленты от комаров. Медузы, морские ежи при купании.</p></div>
+    </div>
+    <div class="callout risk">⚠️ Страховка <b>не покроет</b>: ДТП на байке без МВУ/кат. «А», любые травмы <b>в состоянии опьянения</b>, ввоз рецептурных психотропных без разрешения. Держите $1000 неприкосновенного запаса.</div>
+  </section>
+
+  <!-- 15 LAWS -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">14</span> Законы и запреты<span class="rule"></span><span class="route">строго</span></div>
+    <h2>О что можно <span class="em">обжечься по-крупному</span></h2>
+    <div class="content grid g2">
+      <div class="card warn"><h3><span class="dot"></span>Вейпы и IQOS — ЗАПРЕТ</h3>
+        <p>Ввоз, хранение и использование запрещены с 2014 года. Штраф до <span class="num">500 000 ฿</span> (~1,15 млн ₽) или <b>тюрьма до 10 лет</b>. Полиция обыскивает на улицах и в такси.</p>
+        <p style="margin-top:10px"><b>Не берите даже в багаж «для себя».</b></p>
+      </div>
+      <div class="card warn"><h3><span class="dot"></span>Наркотики и монархия</h3>
+        <ul class="clean">
+          <li class="bad">Тяжёлые наркотики — пожизненное или <b>смертная казнь</b></li>
+          <li class="bad">Марихуана: в общественных местах (пляж, отель) — нельзя</li>
+          <li class="bad">Критика короля — уголовное преступление, до 10+ лет</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">Таможня: <b>алкоголь 1 л</b>, <b>сигареты 200 шт</b> на человека. Вывозить нельзя: кораллы, ракушки, песок, изображения Будды выше <b>13 см</b> без лицензии. Дрон — только после регистрации в NBTC/CAAT (до 2 недель).</div>
+  </section>
+
+  <!-- 16 ETIQUETTE -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">15</span> Этикет<span class="rule"></span><span class="route">не «терять лицо»</span></div>
+    <h2>Как вести себя, <span class="em">чтобы уважали</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>Спокойствие</h3><p>Гнев и крик — признак слабости. Кто повысил голос, тот «потерял лицо», и договориться уже не выйдет — особенно при споре с прокатчиком или полицией.</p></div>
+      <div class="card"><h3><span class="dot"></span>Тело и жесты</h3><p>Не трогайте тайцев (даже детей) за <b>голову</b> — священная часть. Не показывайте <b>ногой</b> на людей и предметы.</p></div>
+      <div class="card"><h3><span class="dot"></span>Король</h3><p>Никаких шуток о монархии. Даже наступить на купюру с портретом короля — дурной тон.</p></div>
+      <div class="card"><h3><span class="dot"></span>Храмы и фото</h3><p>В храме закрывайте плечи и колени. Фото с ледибоями и танцовщицами — почти всегда платно, <b>~100 ฿</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 17 BUDGET -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">16</span> Смета<span class="rule"></span><span class="route">на 4 человек · 14 дней</span></div>
+    <h2>Сколько <span class="em">закладывать</span></h2>
+    <div class="content">
+      <table>
+        <tr><th>Статья расходов</th><th>Баты (на 4)</th><th>Рубли (на 4)</th></tr>
+        <tr><td>Пакетный тур (перелёт, отель, трансфер, страховка)</td><td>—</td><td class="rub">640 000–750 000 ₽</td></tr>
+        <tr><td>Еда и напитки</td><td>42 000 ฿</td><td class="rub">100 000 ₽</td></tr>
+        <tr><td>Аренда транспорта + бензин</td><td>10 000 ฿</td><td class="rub">24 000 ₽</td></tr>
+        <tr><td>Экскурсии (3–4 выезда)</td><td>24 000 ฿</td><td class="rub">58 000 ₽</td></tr>
+        <tr><td>Массаж, сувениры, мелочи</td><td>15 000 ฿</td><td class="rub">36 000 ₽</td></tr>
+        <tr class="total"><td>Итого на компанию</td><td>~91 000 ฿</td><td class="rub">858 000–968 000 ₽</td></tr>
+      </table>
+      <div class="callout">На одного выходит <b>~215 000–242 000 ₽</b>. Ваши 200к на человека — «норм» бюджет для полноценного отдыха, но без излишеств. Держите сверху <b>~$1000</b> запаса на карте/наличными.</div>
+    </div>
+  </section>
+
+  <!-- 18 PACKLIST / FINISH -->
+  <section class="slide">
+    <div class="eyebrow"><span class="idx">17</span> Сборы<span class="rule"></span><span class="route">финал</span></div>
+    <h2>Взять с собой и <span class="em">4 спецзадания</span></h2>
+    <div class="content grid g2">
+      <div class="card"><h3><span class="dot"></span>Пак-лист</h3>
+        <ul class="clean">
+          <li>Лёгкая одежда (хлопок/вискоза), кроксы</li>
+          <li>Очки, панама, копии всех документов</li>
+          <li>Аптечка + рецепты на англ. на специфические лекарства</li>
+          <li><b>МВУ с открытой категорией «А»</b> (если байк)</li>
+        </ul>
+      </div>
+      <div class="card go"><h3><span class="dot"></span>Чек-лист компании</h3>
+        <ul class="clean">
+          <li>☑ Муай Тай на стадионе в Патонге</li>
+          <li>☑ Лобстеры на рынке Раваи</li>
+          <li>☑ Дайвинг для новичков (~$115)</li>
+          <li>☑ Проверить: у всех нет вейпов в багаже</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>Вердикт:</b> для первой поездки мужской компанией — пакетный тур в район Патонг или Карон, вторая половина ноября, бронь в конце сентября. Баланс пляжей и движа — оптимальный.</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <div class="brand">Пхукет · 2026</div>
+  <div class="hop" id="hop"></div>
+  <div class="arrows">
+    <div class="counter"><b id="cur">1</b>&nbsp;/&nbsp;<span id="tot">18</span></div>
+    <button id="prev" aria-label="Назад">◀</button>
+    <button id="next" aria-label="Вперёд">▶</button>
+  </div>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const hop=document.getElementById('hop');
+  const cur=document.getElementById('cur');
+  document.getElementById('tot').textContent=slides.length;
+  let i=0;
+  slides.forEach((_,n)=>{const b=document.createElement('button');b.onclick=()=>go(n);hop.appendChild(b);});
+  const dots=[...hop.children];
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    dots.forEach((d,k)=>{d.classList.toggle('cur',k===i);d.classList.toggle('done',k<i);});
+    cur.textContent=i+1;
+  }
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')go(i+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);
+    if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1);
+  });
+  let sx=null;
+  addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));sx=null;},{passive:true});
+  go(0);
+</script>
